@@ -37,6 +37,7 @@
 ### 踩坑與解法
 - `2026-12-25`｜`offline.html` 靜態正則檢查會抓到 JS 字串裡的 `el.href =` 與 `location.reload()`｜解法：改用 `el.setAttribute('href', ...)` 並讓錯誤逃生條按鈕使用 `location.assign(location.href)`，不削弱離線安全性檢查。`[promote:global]`
 - `2026-12-25`｜手機橫向（844×390）高卡片可能推擠底部三鍵｜解法：加入 `@media (max-height: 500px) and (min-width: 560px)` 緊湊排版規則。
+- `2026-12-25`｜GitHub Actions 首次 `Verify Web App` 抓到 `tools/smoke.mjs` 將 `URL` 物件誤傳給 `pathToFileURL(offlinePath)`｜解法：直接改用 `offlinePath.href`（並移除未使用的 `pathToFileURL` 匯入）。`[promote:global]`
 
 ### 🚫 故意不做／已否決方案
 - 不在主畫面加分類篩選列或搜尋框：維持 80/20 極簡紙卡母版「一鍵抽下一句」的呼吸感，避免變成厚重字典。
