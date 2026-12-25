@@ -28,8 +28,8 @@
 - 適用項目已全數於首版一次納入（R034、R042 純文字 `by TaiOne` + 其他應用程式連結、統一意見許願箱連結、18 語系、`viewport-fit=cover` + `--top-gap`、零外部 CDN、穩定性底線）。
 
 ## 共用 webApps.html 與 GitHub 公開 webApps 目錄各自的登記及驗收狀態
-- Local 清單（`catalog.local`）：已登記 `world-words`（世界微光詞）；`catalog.mjs --refresh` 於本機網路環境連向 `github.io` 時曾逾時，待網路可達 `peterkuo.github.io` 時再刷新比對。
-- GitHub 公開目錄投遞箱：已透過 `publish-app.mjs world-words --publish --auto-queue` / `--sync --queue` 排入投遞佇列（詳見結案紀錄）。
+- Local 清單（`catalog.local`）：已登記 `world-words`（世界微光詞）；`catalog.mjs --refresh` 於本機網路環境連向 `github.io` 時曾逾時（本機連 `*.github.io:443` 連線逾時），待網路可達或 `webApps` 視窗刷新時再核對。
+- GitHub 公開目錄投遞箱：已透過 `node ../webapp-kit/tools/publish-app.mjs world-words --sync --queue` 排入投遞佇列（`directory_queue` `id: 33`，`status: pending`，`v001`），待 `webApps` 專屬視窗執行 `flush` 合併公告。
 
 ## 本機預覽、測試、建置及發布指令
 ```powershell
@@ -45,8 +45,9 @@ node ../webapp-kit/tools/stability-smoke.mjs world-words
 - 儲存庫：`https://github.com/peterkuo/world-words`（公開，分支 `main`）
 - Pages 來源：`main` 分支根目錄 `/`，`https_enforced: true`
 - 正式網址：`https://peterkuo.github.io/world-words/`
-- 首次發布提交：`0c3e11043a323f9d3a4ea6c6776ec87dfa7c8fc7`（`pages-build-deployment`：`status: "built"`、`completed / success`）
-- 說明：純 `tools/smoke.mjs` 修正（`offlinePath.href` 取代誤傳 `URL` 給 `pathToFileURL`）與交接更新不改變交付內容，依 `publishing.md` 維持 `v001 · Beta` 不升版。
+- 首次發布提交：`0c3e11043a323f9d3a4ea6c6776ec87dfa7c8fc7`（`pages-build-deployment`：`51767409187` 成功）
+- CI 修復提交：`09657095a7e5a8bd070055046ca71c4fabb60f64`（修正 `tools/smoke.mjs` 誤傳 `URL` 給 `pathToFileURL`；不改變交付內容，維持 `v001 · Beta`）
+- GitHub Actions 驗證：`Verify Web App`（`51768099402`）全綠通過（含靜態離線驗證、Playwright 桌機＋手機煙霧測試、以及雲端 `Post-deploy Pages smoke check`）；`pages-build-deployment`（`51768097999`）成功。
 
 ## 已測項目與結果、實機待測項目
 - 自動化測試（2026-12-25）：
