@@ -1,22 +1,22 @@
 # 專案交接（world-words）
 
 ## 目標與使用情境
-- **產品定位**：【主題式一鍵短句母版 1 號旗艦】「世界微光詞」（World Words），純靜態單頁極簡紙卡 App，收錄 163 則真實可考、中文難以單字直譯的世界心境與生活美學詞彙。
+- **產品定位**：【主題式一鍵短句母版 1 號旗艦】「世界微光詞」（World Words），純靜態單頁極簡紙卡 App，收錄 **1,159 則**真實可考的世界語言好詞、季節語、氣象、建築工藝與生活美學詞彙。
 - **裝置優先順序**：一般全裝置工具（手機單手拇指優先，兼顧平板、手機橫向與桌機鍵盤滑鼠）。
-- **核心操作**：頂部等寬編號（`001 / 163`）＋語系標籤＋極簡書籤按鈕；底部單手三鍵：「抽下一句」（整副洗牌不重複＋可開關翻紙音效）、「Google 深挖 ↗」（每則獨立精準搜尋關鍵字開新分頁）、「分享這一句」（URL hash `#id` 鎖定該卡）；本機書籤與偏好收進「？」。
+- **核心操作**：頂部 4 位數等寬編號（`0001 / 1159`）＋語系標籤＋極簡書籤按鈕；底部單手三鍵：「抽下一句」（整副洗牌不重複＋可開關翻紙音效）、「Google 深挖 ↗」（每則獨立精準搜尋關鍵字開新分頁）、「分享這一句」（URL hash `#id` 鎖定該卡）；本機書籤與偏好收進「？」。
 
 ## 使用者已確認的偏好、專案例外及原因
-- 首版由總控全權授權直接開工、驗收、本機提交、發布 GitHub Pages、投遞公開目錄佇列並收尾。
-- 標記為 `v001 · Beta`（`version.js` 嚴格保持 `const RELEASE = 'v001';`，頁首與版本區視覺呈現 `v001 · Beta`）。
-- 釋義專案例外：163 則詞條意境與考據以 `zh-TW` 與 `en` 精雕撰寫，其餘 16 語系完整翻譯操作按鈕、書籤管理、偏好設定、使用說明、分享／安裝與意見箱外殼，釋義區優雅回退英文（已在 `？` 內誠實標註）。
+- 首版由總控全權授權直接開工、驗收、發布與收尾；`v002 · Beta` 由使用者明確授權擴充至至少 1,000 則語料並直接完成驗收、提交、推送與收尾。
+- 標記為 `v002 · Beta`（`version.js` 保持標準格式 `const RELEASE = 'v002';`，頁首與版本區視覺呈現 `v002 · Beta`；`sw.js` 與 `versions.js` 均動態讀取 `version.js` 的 `RELEASE`）。
+- 釋義專案例外：1,159 則詞條意境與考據以 `zh-TW` 與 `en` 精雕撰寫，其餘 16 語系完整翻譯操作按鈕、書籤管理、偏好設定、使用說明、分享／安裝與意見箱外殼（含 18 語系 `guideShuffle` 數量同步更新，俄文 `1 159 слов`、孟加拉文 `১,১৫৯`），釋義區優雅回退英文（已在 `？` 內誠實標註）。
 - 分享按鈕歸類（R053）：屬於「帶 `#id` 參數內容卡／互動分享型」，因此將「分享這一句」置於主頁底部拇指區。
 
 ## 檔案分工、資料保存、版本與快取機制
-- `index.html` / `style.css` / `app.js`：紙卡主畫面、無印棉紙質感 CSS Design Tokens、洗牌與書籤互動邏輯、快捷鍵與錯誤逃生條。
-- `words.js`：163 則真實可考詞彙資料（獨特 kebab-case `id`、原文拼寫與腳本、讀音、語系標籤、意境標籤、中英意境、考據註記與精準 Google 查詢詞）。
+- `index.html` / `style.css` / `app.js`：紙卡主畫面、無印棉紙質感 CSS Design Tokens、4 位數等寬編號（`pad4`，`flex-shrink: 0`＋`tabular-nums` 零抖動）、洗牌與書籤互動邏輯、快捷鍵與錯誤逃生條。
+- `words.js`：**1,159 則**真實可考詞彙資料（`v001` 原有 163 則原序原 ID 完整保留，往後追加 996 則：涵蓋日本二十四節氣與七十二候、雨雪風光與建築茶工藝、華語／台語／粵語／客語美學、韓文／越文／泰文／馬來印尼／他加祿／夏威夷／毛利、北歐／凱爾特／斯拉夫／波羅的海／匈牙利、德／奧／荷／法、西／加泰隆／加利西亞／巴斯克／葡／義、希臘／土耳其／阿拉伯／波斯／希伯來／亞美尼亞／喬治亞／梵印烏孟坦、英文罕見自然建築書誌色名，以及非洲／美洲原住民／拉丁／藏蒙中亞文化詞，橫跨 157 種語系／子傳統標籤；每則必備獨特 kebab-case `id`、原詞、原書寫系統、讀音、語系、意境標籤、中英意境、考據註記與精準 Google 查詢詞）。
 - `locales.js`：18 語系完整介面字典與 `matchLanguage` / `detectLanguage`。
-- `site.js` / `sw.js` / `download.js` / `versions.js` / `version.js`：沿用 `webapp-kit` 標準手動／瀏覽器雙快取隔離、GoatCounter（`/world-words/`）與歷史版本按需載入架構。
-- `localStorage`：單一鍵 `world-words:state:v1`（`schemaVersion: 1`），儲存 `{ lang, sound, bilingual, deck, cursor, bookmarks }`，全包 `try/catch`。
+- `site.js` / `sw.js` / `download.js` / `versions.js` / `version.js`：沿用 `webapp-kit` 標準手動／瀏覽器雙快取隔離、GoatCounter（`/world-words/`）與歷史版本按需載入架構（`sw.js` 與 `versions.js` 動態讀取 `version.js`）。
+- `localStorage`：單一鍵 `world-words:state:v1`（`schemaVersion: 1`），儲存 `{ lang, sound, bilingual, deck, cursor, bookmarks }`，全包 `try/catch`；舊版 163 張 `deck` 升級 `v002` 時會自動重洗 1,159 張新牌庫並完整保留既有的 `bookmarks`、語言與偏好。
 
 ## 單檔離線版產生與驗收、授權和素材來源
 - `offline.html` 由 `node tools/offline.mjs` 產生，內嵌 CSS、JS、`words.js` 與 MIT `LICENSE`，保留 `#feedback` 與 `#otherApps` 兩個官方連結，零外部執行期 CDN。
@@ -50,11 +50,12 @@ node ../webapp-kit/tools/stability-smoke.mjs world-words
 - GitHub Actions 驗證：`Verify Web App`（`51768099402`）全綠通過（含靜態離線驗證、Playwright 桌機＋手機煙霧測試、以及雲端 `Post-deploy Pages smoke check`）；`pages-build-deployment`（`51768097999`）成功。
 
 ## 已測項目與結果、實機待測項目
-- 自動化測試（2026-12-25）：
-  - `node --test tools/verify.mjs`：**15/15 PASS**（含 163 則詞條唯一性與欄位驗證、18 語系完整度、離線單檔一致性、SW 預快取、`preview.mjs` 放行清單、GoatCounter 隱私隔離、歷史封存拒絕連網／未授權檔、無孤兒互動控件）。
+- 自動化測試（2026-12-25，`v002 · Beta`）：
+  - 語料程式嚴格稽核：**1,159 則**（原 163 則原序原 ID 完整保留＋新增 996 則）、**0 重複 ID**、**0 重複主詞**、**0 重複中英釋義**、**0 缺欄**、**0 簡體字滲漏**，橫跨 157 種語系／子傳統標籤；8 大標籤分布：`light 212 / warmth 177 / nature 155 / gathering 149 / craft 143 / solitude 138 / memory 115 / wander 70`。
+  - `node --test tools/verify.mjs`：**15/15 PASS**（門檻升級至 `>= 1000`，新增重複中英釋義與新詞抽查、18 語系完整度、離線單檔一致性、SW 預快取、`preview.mjs` 放行清單、GoatCounter 隱私隔離、歷史封存拒絕連網／未授權檔、無孤兒互動控件）。
   - `node ../webapp-kit/tools/stability-lint.mjs world-words --strict`：**PASS（0 error, 0 warn）**。
   - `node ../webapp-kit/tools/stability-smoke.mjs world-words`：**PASS（5/5 gates）**。
-  - 無頭 Edge CDP 深度功能驗收：`#komorebi` / `#waldeinsamkeit` / `#hygge` hash 直達、`zh-TW`/`en`/`de`/`ar`（RTL）/`844×390` 橫向零溢位、全部主按鈕 ≥ 44×44px、書籤新增／列表跳轉／移除／復原、163 張整副洗牌不重複與跨輪防連抽、`file://offline.html#hygge` 零錯誤，桌面與手機視覺抽檢確認版面克制清晰。
+  - 無頭 Edge CDP 深度功能與版面驗收：舊版 `v001`（163 張）`localStorage` 升級自動重建 1,159 張牌庫且完整保留書籤；4 位數等寬編號 `0001 / 1159` 至 `1159 / 1159` 單行高度 `20.8px`、寬度 `88.7px`、`jitterPx: 0`；桌機（`1280×800`）、手機（`390×844`）與橫向（`844×390`）搭配 `zh-TW`/`en`/`de`/`ar`（RTL）及最長語系標籤零溢位、書籤鍵 ≥ 44×44px 且全程可見；`file://offline.html#sila` 零錯誤。
 - 實機待測：iPhone / iPad Safari 與 Android Chrome 加入主畫面預填名稱、實體翻紙音效體感、單手長時間拇指舒適度。
 
 ## 已知限制與下一步

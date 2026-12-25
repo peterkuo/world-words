@@ -13,24 +13,30 @@ const { messages, detectLanguage } = req('../locales.js');
 const { WORLD_WORDS } = req('../words.js');
 const read = file => readFileSync(file, 'utf8').replaceAll('\r\n', '\n');
 
-test('world-words dataset has >= 120 unique authentic entries with complete bilingual fields', () => {
-  assert.ok(Array.isArray(WORLD_WORDS) && WORLD_WORDS.length >= 120);
+test('world-words dataset has >= 1000 unique authentic entries with complete bilingual fields', () => {
+  assert.ok(Array.isArray(WORLD_WORDS) && WORLD_WORDS.length >= 1000);
   const ids = new Set();
   const terms = new Set();
+  const zhMeanings = new Set();
+  const enMeanings = new Set();
   const allowedTags = new Set(['light', 'solitude', 'memory', 'warmth', 'nature', 'craft', 'gathering', 'wander']);
   for (const w of WORLD_WORDS) {
     assert.match(w.id, /^[a-z0-9-]+$/);
     assert.ok(!ids.has(w.id), 'Duplicate id: ' + w.id);
     assert.ok(!terms.has(w.term.toLowerCase()), 'Duplicate term: ' + w.term);
+    assert.ok(!zhMeanings.has(w.meaning?.zh), 'Duplicate zh meaning: ' + w.id);
+    assert.ok(!enMeanings.has(w.meaning?.en), 'Duplicate en meaning: ' + w.id);
     ids.add(w.id);
     terms.add(w.term.toLowerCase());
+    zhMeanings.add(w.meaning.zh);
+    enMeanings.add(w.meaning.en);
     assert.ok(w.origin?.zh?.trim() && w.origin?.en?.trim(), w.id + ' origin');
     assert.ok(allowedTags.has(w.tag), w.id + ' tag');
     assert.ok(w.meaning?.zh?.trim() && w.meaning?.en?.trim(), w.id + ' meaning');
     assert.ok(w.note?.zh?.trim() && w.note?.en?.trim(), w.id + ' note');
     assert.ok(w.query?.trim(), w.id + ' query');
   }
-  for (const required of ['komorebi', 'kintsugi', 'wabi-sabi', 'sonder', 'hygge', 'saudade', 'waldeinsamkeit']) {
+  for (const required of ['komorebi', 'kintsugi', 'wabi-sabi', 'sonder', 'hygge', 'saudade', 'waldeinsamkeit', 'risshun', 'ko-72-niwatori', 'philotimo', 'sila']) {
     assert.ok(ids.has(required), 'Missing required word: ' + required);
   }
 });
@@ -89,7 +95,7 @@ test('cache and home screen assets are local', () => {
   const files = new Set();
   const self = { registration: { scope: 'https://example.org/world-words/' }, addEventListener() {} };
   runInNewContext(read('sw.js') + '\nfor (const f of files) seen.add(f);',
-    { self, seen: files, importScripts() {}, RELEASE: 'v001' });
+    { self, seen: files, importScripts() {}, RELEASE: 'v002' });
   for (const f of files) assert.ok(f.startsWith('./') && existsSync(f), f);
   for (const [, url] of read('index.html').matchAll(/(?:href|src)="(\.\/[^"]+)"/g)) assert.ok(files.has(url), url);
   const manifest = JSON.parse(read('manifest.webmanifest'));
@@ -212,7 +218,7 @@ test('preview server allows every local asset referenced by index.html and sw.js
   const files = new Set();
   const self = { registration: { scope: 'https://example.org/world-words/' }, addEventListener() {} };
   runInNewContext(read('sw.js') + '\nfor (const f of files) seen.add(f);',
-    { self, seen: files, importScripts() {}, RELEASE: 'v001' });
+    { self, seen: files, importScripts() {}, RELEASE: 'v002' });
   for (const [, url] of read('index.html').matchAll(/(?:href|src)="(\.\/[^"]+)"/g)) files.add(url);
   for (const f of files) {
     if (f === './') continue;

@@ -2,17 +2,17 @@
 
 **Live site:** https://peterkuo.github.io/world-words/  
 **Public directory:** https://peterkuo.github.io/webApps/  
-**Status:** `v001 · Beta`
+**Status:** `v002 · Beta`
 
-A quiet, minimal paper-card web app featuring **163 attested untranslatable words** from languages around the world — words like Japanese *Komorebi*, *Kintsugi*, and *Wabi-sabi*, Danish *Hygge*, Portuguese *Saudade*, German *Waldeinsamkeit*, and modern English *Sonder*.
+A quiet, minimal paper-card web app featuring **1,159 attested words** from languages around the world — untranslatable moods and everyday philosophy, East Asian 24 solar terms & 72 micro-seasons, rain/snow/wind lore, architectural & craft vocabulary, colors, time, and quiet hospitality.
 
 One card at a time. Generous whitespace. Zero accounts, zero uploads, zero external runtime CDNs.
 
 ## Features
 
-- **Minimal paper card:** Monospace card counter (`001 / 163`), origin language tag, subtle mood label, featured term with native script & readable pronunciation, 1–2 restrained sentences of meaning, and concise etymology.
+- **Minimal paper card:** 4-digit monospace card counter (`0001 / 1159`), origin language tag, subtle mood label, featured term with native script & readable pronunciation, 1–2 restrained sentences of meaning, and concise etymology.
 - **One-hand bottom action dock:**
-  - **Draw next** — full-deck Fisher-Yates shuffle without repeats until all 163 cards are seen, with a gentle optional paper-turn sound.
+  - **Draw next** — full-deck Fisher-Yates shuffle without repeats until all 1,159 cards are seen, with a gentle optional paper-turn sound.
   - **Explore on Google ↗** — opens a curated search query for the current word in a new tab.
   - **Share this word** — locks the card with a `#word-id` URL hash so anyone opening the link lands directly on the same card.
 - **Local bookmarks inside `?`:** Bookmark favorites from the card corner and revisit, jump back to, or remove them (with Undo) inside the Help dialog. Saved strictly on your device.

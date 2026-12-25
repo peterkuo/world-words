@@ -120,8 +120,8 @@ function glossKey(lang) {
   return lang === 'zh-TW' ? 'zh' : 'en';
 }
 
-function pad3(n) {
-  return String(n).padStart(3, '0');
+function pad4(n) {
+  return String(n).padStart(Math.max(4, String(WORDS.length).length), '0');
 }
 
 function showToast(text, onUndo) {
@@ -195,7 +195,7 @@ function closeAudioQuietly() {
 function updateFeedbackLink() {
   const feedback = document.getElementById('feedback');
   if (!feedback) return;
-  const rel = typeof RELEASE === 'string' ? RELEASE : 'v001';
+  const rel = typeof RELEASE === 'string' ? RELEASE : 'v002';
   feedback.setAttribute('href', 'https://peterkuo.github.io/webApps/feedback/?app=world-words&v=' +
     encodeURIComponent(rel) + '&lang=' + encodeURIComponent(currentLang));
 }
@@ -211,7 +211,7 @@ function renderCard(word, animate) {
     const deckPos = state.deck.indexOf(word.id);
     const idxNum = deckPos >= 0 ? deckPos + 1 : 1;
 
-    document.getElementById('cardIndex').textContent = pad3(idxNum) + ' / ' + pad3(WORDS.length);
+    document.getElementById('cardIndex').textContent = pad4(idxNum) + ' / ' + pad4(WORDS.length);
     document.getElementById('cardOrigin').textContent = word.origin[gk];
     document.getElementById('cardTag').textContent = t['tag_' + word.tag] || '';
     document.getElementById('wordTerm').textContent = word.term;
