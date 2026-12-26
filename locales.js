@@ -28,11 +28,11 @@ const messages = {
     "guideShuffle": "Tap Draw next to move through all 1,159 words in a shuffled deck with no repeats until every card has appeared.",
     "guideBookmark": "Bookmark favorites on the card corner and revisit them anytime right here. Everything stays only on this device.",
     "guideShare": "Share this word locks a link with #word-id so anyone opening it lands directly on the same card.",
-    "guideShortcuts": "Keyboard: Space / → draws next, B toggles bookmark, S shares, ? opens Help, Esc closes, Ctrl/⌘+S saves offline HTML.",
+    "guideShortcuts": "Keyboard: Space / → next, ← previous, B bookmark, S share, ? Help, Esc close, Ctrl/⌘+S offline HTML.",
     "guidePrivacy": "Zero accounts, zero tracking of saved words or clicks, zero external CDNs. Use it offline anytime.",
     "otherApps": "Explore other apps by TaiOne ↗",
     "otherAppsAria": "Explore other apps by TaiOne (opens in a new tab)",
-    "copied": "Link copied.",
+    "copied": "Word card & link copied.",
     "shareFailed": "Could not copy link. Copy the address bar URL instead.",
     "cycleDone": "Deck complete — freshly shuffled.",
     "errorFallback": "Something unexpected happened. Your saved words remain untouched.",
@@ -73,7 +73,9 @@ const messages = {
     "checking": "Checking…",
     "latest": "Already up to date.",
     "updated": "Update saved. It will apply next time you open the app.",
-    "updateFailed": "Update failed. Try again when online."
+    "updateFailed": "Update failed. Try again when online.",
+    "prevCard": "Previous card",
+    "glossFallbackHint": "Word glosses are shown in English."
   },
   "zh-TW": {
     "name": "繁體中文",
@@ -102,11 +104,11 @@ const messages = {
     "guideShuffle": "按「抽下一句」會以整副洗牌順序閱讀全部 1,159 則詞彙，抽完一輪前絕不重複。",
     "guideBookmark": "輕點紙卡右上角的書籤即可收藏，所有書籤都在這裡管理，隨時點選即可跳回原卡。",
     "guideShare": "「分享這一句」會將目前詞條鎖定在網址 #id，對方打開就能直接看見同一張紙卡。",
-    "guideShortcuts": "鍵盤快捷鍵：空白鍵 / → 抽下一句、B 收藏、S 分享、? 開啟說明、Esc 關閉、Ctrl/⌘+S 下載離線版。",
+    "guideShortcuts": "鍵盤快捷鍵：空白鍵 / → 下一張、← 上一張、B 收藏、S 分享、? 說明、Esc 關閉、Ctrl/⌘+S 下載離線版。",
     "guidePrivacy": "零帳號、零上傳、零外部 CDN，不追蹤你的閱讀與書籤，斷網也能完整使用。",
     "otherApps": "查看 TaiOne 的其他應用程式 ↗",
     "otherAppsAria": "查看 TaiOne 的其他應用程式（另開分頁）",
-    "copied": "已複製該句專屬連結。",
+    "copied": "已複製詞卡與連結。",
     "shareFailed": "無法自動複製，請直接複製網址列。",
     "cycleDone": "一輪抽完，已重新洗牌。",
     "errorFallback": "發生非預期錯誤，你的書籤與資料仍然安全。",
@@ -147,7 +149,9 @@ const messages = {
     "checking": "檢查中…",
     "latest": "已是最新版。",
     "updated": "新版已下載，下次開啟時生效。",
-    "updateFailed": "更新失敗，請確認連線後再試。"
+    "updateFailed": "更新失敗，請確認連線後再試。",
+    "prevCard": "上一張",
+    "glossFallbackHint": "詞條釋義以繁體中文顯示。"
   },
   "zh-CN": {
     "name": "简体中文",
@@ -176,11 +180,11 @@ const messages = {
     "guideShuffle": "点击“抽下一句”，按洗牌顺序浏览全部 1,159 则词汇，一轮内不重复。",
     "guideBookmark": "点击卡片右上角书签即可收藏，全部书签仅保存于本机。",
     "guideShare": "“分享这一句”会以 #id 锁定当前卡片，打开即可直达。",
-    "guideShortcuts": "快捷键：空格 / → 下一句、B 收藏、S 分享、? 帮助、Esc 关闭、Ctrl/⌘+S 下载离线版。",
+    "guideShortcuts": "快捷键：空格 / → 下一句、← 上一张、B 收藏、S 分享、? 帮助、Esc 关闭、Ctrl/⌘+S 下载离线版。",
     "guidePrivacy": "无账号、零上传、无外部 CDN，离线即可完整使用。",
     "otherApps": "查看 TaiOne 的其他应用 ↗",
     "otherAppsAria": "查看 TaiOne 的其他应用（在新标签页打开）",
-    "copied": "已复制该句链接。",
+    "copied": "已复制词卡与链接。",
     "shareFailed": "无法自动复制，请复制地址栏链接。",
     "cycleDone": "一轮已看完，已重新洗牌。",
     "errorFallback": "发生意外错误，你的书签仍安全保存在本机。",
@@ -221,7 +225,9 @@ const messages = {
     "checking": "检查中…",
     "latest": "已是最新版。",
     "updated": "新版已下载，下次打开时生效。",
-    "updateFailed": "更新失败，请检查网络后重试。"
+    "updateFailed": "更新失败，请检查网络后重试。",
+    "prevCard": "上一张",
+    "glossFallbackHint": "词条释义以英文显示（可在 ? 中开启双语对照）。"
   },
   "ja": {
     "name": "日本語",
@@ -250,11 +256,11 @@ const messages = {
     "guideShuffle": "「次のことば」で全1,159語を重複なくシャッフル順にめくれます。",
     "guideBookmark": "カード右上のしおりで保存し、ここからいつでも見返せます。保存先は端末内のみです。",
     "guideShare": "「この1枚を共有」は #id 付きURLで同じカードに直接開けるリンクを作ります。",
-    "guideShortcuts": "Space / → 次へ、B しおり、S 共有、? ヘルプ、Esc 閉じる、Ctrl/⌘+S オフライン保存。",
+    "guideShortcuts": "Space / → 次へ、← 前へ、B しおり、S 共有、? ヘルプ、Esc 閉じる、Ctrl/⌘+S オフライン保存。",
     "guidePrivacy": "アカウント不要・送信ゼロ・外部CDNなし。オフラインでも動作します。",
     "otherApps": "TaiOne の他のアプリを見る ↗",
     "otherAppsAria": "TaiOne の他のアプリを見る（新しいタブで開く）",
-    "copied": "リンクをコピーしました。",
+    "copied": "カードとリンクをコピーしました。",
     "shareFailed": "コピーできませんでした。アドレスバーからコピーしてください。",
     "cycleDone": "全語を表示したためシャッフルし直しました。",
     "errorFallback": "予期しないエラーが発生しましたが、保存データは安全です。",
@@ -295,7 +301,9 @@ const messages = {
     "checking": "確認中…",
     "latest": "最新のバージョンです。",
     "updated": "次回起動時に新しいバージョンが適用されます。",
-    "updateFailed": "更新できませんでした。接続を確認して再試行してください。"
+    "updateFailed": "更新できませんでした。接続を確認して再試行してください。",
+    "prevCard": "前のカード",
+    "glossFallbackHint": "語の解説は英語で表示されます（? で繁中併記可）。"
   },
   "ko": {
     "name": "한국어",
@@ -324,11 +332,11 @@ const messages = {
     "guideShuffle": "‘다음 단어’로 1,159개 단어를 중복 없이 셔플 순서대로 봅니다.",
     "guideBookmark": "카드 오른쪽 위 북마크에 저장하고 여기서 언제든 다시 열 수 있습니다.",
     "guideShare": "‘이 카드 공유’는 #id 링크로 같은 카드를 바로 열 수 있게 해 줍니다.",
-    "guideShortcuts": "단축키: Space / → 다음, B 북마크, S 공유, ? 도움말, Esc 닫기, Ctrl/⌘+S 오프라인 저장.",
+    "guideShortcuts": "단축키: Space / → 다음, ← 이전, B 북마크, S 공유, ? 도움말, Esc 닫기, Ctrl/⌘+S 오프라인 저장.",
     "guidePrivacy": "계정 없음, 업로드 없음, 외부 CDN 없음. 오프라인에서도 작동합니다.",
     "otherApps": "TaiOne의 다른 앱 보기 ↗",
     "otherAppsAria": "TaiOne의 다른 앱 보기 (새 탭에서 열림)",
-    "copied": "링크를 복사했습니다.",
+    "copied": "카드와 링크를 복사했습니다.",
     "shareFailed": "복사하지 못했습니다. 주소창의 URL을 복사하세요.",
     "cycleDone": "모든 단어를 보았습니다. 다시 섞었습니다.",
     "errorFallback": "예상치 못한 오류가 발생했지만 저장한 단어는 안전합니다.",
@@ -369,7 +377,9 @@ const messages = {
     "checking": "확인 중…",
     "latest": "최신 버전입니다.",
     "updated": "새 버전은 다음에 열 때 적용됩니다.",
-    "updateFailed": "업데이트에 실패했습니다. 연결을 확인하고 다시 시도하세요."
+    "updateFailed": "업데이트에 실패했습니다. 연결을 확인하고 다시 시도하세요.",
+    "prevCard": "이전 카드",
+    "glossFallbackHint": "단어 뜻풀이는 영어로 표시됩니다 (?에서 병기 가능)."
   },
   "es": {
     "name": "Español",
@@ -398,11 +408,11 @@ const messages = {
     "guideShuffle": "Pulsa Siguiente palabra para recorrer las 1,159 entradas barajadas sin repetir hasta completar el mazo.",
     "guideBookmark": "Guarda favoritas en la esquina de la tarjeta. Todo permanece solo en tu dispositivo.",
     "guideShare": "Compartir tarjeta crea un enlace con #id para abrir directamente la misma palabra.",
-    "guideShortcuts": "Atajos: Espacio / → siguiente, B marcador, S compartir, ? ayuda, Esc cerrar, Ctrl/⌘+S guardar HTML.",
+    "guideShortcuts": "Atajos: Espacio / → siguiente, ← anterior, B marcador, S compartir, ? ayuda, Esc cerrar, Ctrl/⌘+S guardar HTML.",
     "guidePrivacy": "Sin cuentas, sin envíos ni CDN externos. Funciona sin conexión.",
     "otherApps": "Ver otras apps de TaiOne ↗",
     "otherAppsAria": "Ver otras apps de TaiOne (abre una nueva pestaña)",
-    "copied": "Enlace copiado.",
+    "copied": "Tarjeta y enlace copiados.",
     "shareFailed": "No se pudo copiar. Copia la dirección del navegador.",
     "cycleDone": "Mazo completado: barajado de nuevo.",
     "errorFallback": "Ocurrió un error inesperado, pero tus palabras guardadas siguen intactas.",
@@ -443,7 +453,9 @@ const messages = {
     "checking": "Buscando…",
     "latest": "Ya tienes la última versión.",
     "updated": "La actualización se aplicará la próxima vez que abras la aplicación.",
-    "updateFailed": "No se pudo actualizar. Comprueba la conexión y vuelve a intentarlo."
+    "updateFailed": "No se pudo actualizar. Comprueba la conexión y vuelve a intentarlo.",
+    "prevCard": "Tarjeta anterior",
+    "glossFallbackHint": "Las definiciones se muestran en inglés."
   },
   "pt": {
     "name": "Português",
@@ -472,11 +484,11 @@ const messages = {
     "guideShuffle": "Toque em Próxima palavra para percorrer todas as 1,159 palavras embaralhadas sem repetir.",
     "guideBookmark": "Salve suas preferidas no canto do cartão. Tudo fica somente neste aparelho.",
     "guideShare": "Compartilhar cria um link #id que abre exatamente o mesmo cartão.",
-    "guideShortcuts": "Atalhos: Espaço / → próxima, B favorito, S compartilhar, ? ajuda, Esc fechar, Ctrl/⌘+S salvar HTML.",
+    "guideShortcuts": "Atalhos: Espaço / → próxima, ← anterior, B favorito, S compartilhar, ? ajuda, Esc fechar, Ctrl/⌘+S salvar HTML.",
     "guidePrivacy": "Sem conta, sem envio de dados e sem CDNs externos. Funciona offline.",
     "otherApps": "Ver outros apps de TaiOne ↗",
     "otherAppsAria": "Ver outros apps de TaiOne (abre nova aba)",
-    "copied": "Link copiado.",
+    "copied": "Cartão e link copiados.",
     "shareFailed": "Não foi possível copiar. Copie o endereço manualmente.",
     "cycleDone": "Ciclo completo — embaralhado novamente.",
     "errorFallback": "Algo inesperado aconteceu, mas seus favoritos estão seguros.",
@@ -517,7 +529,9 @@ const messages = {
     "checking": "Verificando…",
     "latest": "Você já tem a versão mais recente.",
     "updated": "A nova versão será aplicada na próxima vez que abrir o app.",
-    "updateFailed": "Falha ao atualizar. Confira a conexão e tente novamente."
+    "updateFailed": "Falha ao atualizar. Confira a conexão e tente novamente.",
+    "prevCard": "Cartão anterior",
+    "glossFallbackHint": "As definições são exibidas em inglês."
   },
   "fr": {
     "name": "Français",
@@ -546,11 +560,11 @@ const messages = {
     "guideShuffle": "Touchez Carte suivante pour parcourir les 1,159 mots mélangés sans doublon jusqu’à la fin du paquet.",
     "guideBookmark": "Ajoutez vos coups de cœur depuis le coin de la carte. Tout reste localement sur l’appareil.",
     "guideShare": "Partager crée un lien #id ouvrant directement la même carte.",
-    "guideShortcuts": "Clavier : Espace / → suivant, B signet, S partager, ? aide, Échap fermer, Ctrl/⌘+S enregistrer HTML.",
+    "guideShortcuts": "Clavier : Espace / → suivant, ← précédent, B signet, S partager, ? aide, Échap fermer, Ctrl/⌘+S enregistrer HTML.",
     "guidePrivacy": "Sans compte, sans envoi de données ni CDN externe. Utilisable hors ligne.",
     "otherApps": "Voir les autres apps de TaiOne ↗",
     "otherAppsAria": "Voir les autres apps de TaiOne (nouvel onglet)",
-    "copied": "Lien copié.",
+    "copied": "Carte et lien copiés.",
     "shareFailed": "Copie impossible. Copiez l’URL depuis la barre d’adresse.",
     "cycleDone": "Paquet terminé — mélangé de nouveau.",
     "errorFallback": "Une erreur inattendue est survenue, vos favoris restent intacts.",
@@ -591,7 +605,9 @@ const messages = {
     "checking": "Vérification…",
     "latest": "La version est à jour.",
     "updated": "La mise à jour s’appliquera à la prochaine ouverture.",
-    "updateFailed": "Échec de la mise à jour. Vérifiez la connexion et réessayez."
+    "updateFailed": "Échec de la mise à jour. Vérifiez la connexion et réessayez.",
+    "prevCard": "Carte précédente",
+    "glossFallbackHint": "Les définitions sont affichées en anglais."
   },
   "de": {
     "name": "Deutsch",
@@ -620,11 +636,11 @@ const messages = {
     "guideShuffle": "Tippe auf Nächste Karte, um alle 1,159 Wörter gemischt und ohne Wiederholung zu lesen.",
     "guideBookmark": "Speichere Favoriten direkt an der Karte. Alles bleibt ausschließlich auf diesem Gerät.",
     "guideShare": "Wort teilen erzeugt einen Link mit #id, der genau diese Karte öffnet.",
-    "guideShortcuts": "Tasten: Leertaste / → weiter, B Lesezeichen, S teilen, ? Hilfe, Esc schließen, Strg/⌘+S offline speichern.",
+    "guideShortcuts": "Tasten: Leertaste / → weiter, ← zurück, B Lesezeichen, S teilen, ? Hilfe, Esc schließen, Strg/⌘+S offline speichern.",
     "guidePrivacy": "Ohne Konto, ohne Uploads, ohne externe CDNs. Funktioniert offline.",
     "otherApps": "Weitere Apps von TaiOne ↗",
     "otherAppsAria": "Weitere Apps von TaiOne (neuer Tab)",
-    "copied": "Link kopiert.",
+    "copied": "Karte & Link kopiert.",
     "shareFailed": "Kopieren fehlgeschlagen. Kopiere die URL aus der Adressleiste.",
     "cycleDone": "Durchlauf beendet – neu gemischt.",
     "errorFallback": "Ein unerwarteter Fehler ist aufgetreten; deine Lesezeichen bleiben erhalten.",
@@ -665,7 +681,9 @@ const messages = {
     "checking": "Suche läuft…",
     "latest": "Die Version ist aktuell.",
     "updated": "Das Update wird beim nächsten Öffnen wirksam.",
-    "updateFailed": "Update fehlgeschlagen. Prüfe die Verbindung und versuche es erneut."
+    "updateFailed": "Update fehlgeschlagen. Prüfe die Verbindung und versuche es erneut.",
+    "prevCard": "Vorherige Karte",
+    "glossFallbackHint": "Worterklärungen werden auf Englisch angezeigt."
   },
   "it": {
     "name": "Italiano",
@@ -694,11 +712,11 @@ const messages = {
     "guideShuffle": "Tocca Prossima parola per sfogliare tutte le 1,159 parole mescolate senza ripetizioni.",
     "guideBookmark": "Salva le preferite nell’angolo della scheda. Tutto resta solo su questo dispositivo.",
     "guideShare": "Condividi crea un link #id che apre esattamente la stessa parola.",
-    "guideShortcuts": "Tasti: Spazio / → avanti, B segnalibro, S condividi, ? guida, Esc chiudi, Ctrl/⌘+S salva HTML.",
+    "guideShortcuts": "Tasti: Spazio / → avanti, ← indietro, B segnalibro, S condividi, ? guida, Esc chiudi, Ctrl/⌘+S salva HTML.",
     "guidePrivacy": "Zero account, zero invii dati, zero CDN esterni. Funziona offline.",
     "otherApps": "Scopri altre app di TaiOne ↗",
     "otherAppsAria": "Scopri altre app di TaiOne (nuova scheda)",
-    "copied": "Link copiato.",
+    "copied": "Carta e link copiati.",
     "shareFailed": "Impossibile copiare. Copia l’indirizzo dalla barra.",
     "cycleDone": "Mazzo completato: rimescolato.",
     "errorFallback": "Si è verificato un errore imprevisto; i segnalibri sono al sicuro.",
@@ -739,7 +757,9 @@ const messages = {
     "checking": "Verifica in corso…",
     "latest": "Hai già la versione più recente.",
     "updated": "L’aggiornamento sarà applicato alla prossima apertura.",
-    "updateFailed": "Aggiornamento non riuscito. Verifica la connessione e riprova."
+    "updateFailed": "Aggiornamento non riuscito. Verifica la connessione e riprova.",
+    "prevCard": "Carta precedente",
+    "glossFallbackHint": "Le definizioni sono mostrate in inglese."
   },
   "ru": {
     "name": "Русский",
@@ -768,11 +788,11 @@ const messages = {
     "guideShuffle": "Нажимайте «Следующее слово», чтобы пройти все 1 159 слов без повторов.",
     "guideBookmark": "Сохраняйте понравившиеся карточки — данные хранятся только на этом устройстве.",
     "guideShare": "Кнопка «Поделиться» закрепляет ссылку через #id на текущей карточке.",
-    "guideShortcuts": "Клавиши: Пробел / → далее, B закладка, S поделиться, ? справка, Esc закрыть, Ctrl/⌘+S скачать HTML.",
+    "guideShortcuts": "Клавиши: Пробел / → далее, ← назад, B закладка, S поделиться, ? справка, Esc закрыть, Ctrl/⌘+S скачать HTML.",
     "guidePrivacy": "Без аккаунтов, отправки данных и внешних CDN. Работает офлайн.",
     "otherApps": "Другие приложения TaiOne ↗",
     "otherAppsAria": "Другие приложения TaiOne (новая вкладка)",
-    "copied": "Ссылка скопирована.",
+    "copied": "Карточка и ссылка скопированы.",
     "shareFailed": "Не удалось скопировать. Скопируйте адрес вручную.",
     "cycleDone": "Колода пройдена и перемешана заново.",
     "errorFallback": "Произошла ошибка, но ваши закладки сохранены.",
@@ -813,7 +833,9 @@ const messages = {
     "checking": "Проверка…",
     "latest": "У вас последняя версия.",
     "updated": "Новая версия будет доступна при следующем запуске.",
-    "updateFailed": "Не удалось обновить. Проверьте подключение и повторите попытку."
+    "updateFailed": "Не удалось обновить. Проверьте подключение и повторите попытку.",
+    "prevCard": "Предыдущая карточка",
+    "glossFallbackHint": "Толкования слов показаны на английском языке."
   },
   "tr": {
     "name": "Türkçe",
@@ -842,11 +864,11 @@ const messages = {
     "guideShuffle": "Sonraki kelime ile 1,159 kelimenin tamamını tekrarsız karıştırılmış sırada görün.",
     "guideBookmark": "Beğendiklerinizi cihazınızda saklayıp buradan tekrar açabilirsiniz.",
     "guideShare": "Paylaş düğmesi bu kartı #id bağlantısıyla sabitler.",
-    "guideShortcuts": "Kısayollar: Boşluk / → sonraki, B yer imi, S paylaş, ? yardım, Esc kapat, Ctrl/⌘+S HTML indir.",
+    "guideShortcuts": "Kısayollar: Boşluk / → sonraki, ← önceki, B yer imi, S paylaş, ? yardım, Esc kapat, Ctrl/⌘+S HTML indir.",
     "guidePrivacy": "Hesap yok, veri gönderimi yok, dış CDN yok. Çevrimdışı çalışır.",
     "otherApps": "TaiOne’un diğer uygulamaları ↗",
     "otherAppsAria": "TaiOne’un diğer uygulamaları (yeni sekme)",
-    "copied": "Bağlantı kopyalandı.",
+    "copied": "Kart ve bağlantı kopyalandı.",
     "shareFailed": "Kopyalanamadı. Adres çubuğundan kopyalayın.",
     "cycleDone": "Deste tamamlandı, yeniden karıştırıldı.",
     "errorFallback": "Beklenmedik bir hata oluştu; kayıtlarınız güvende.",
@@ -887,7 +909,9 @@ const messages = {
     "checking": "Kontrol ediliyor…",
     "latest": "Sürüm güncel.",
     "updated": "Güncelleme bir sonraki açılışta uygulanacak.",
-    "updateFailed": "Güncelleme başarısız. Bağlantıyı kontrol edip tekrar deneyin."
+    "updateFailed": "Güncelleme başarısız. Bağlantıyı kontrol edip tekrar deneyin.",
+    "prevCard": "Önceki kart",
+    "glossFallbackHint": "Kelime açıklamaları İngilizce gösterilir."
   },
   "ar": {
     "name": "العربية",
@@ -916,11 +940,11 @@ const messages = {
     "guideShuffle": "اضغط على «البطاقة التالية» لاستعراض 1,159 كلمة مرتّبة عشوائيًا دون تكرار حتى تنتهي المجموعة.",
     "guideBookmark": "احفظ الكلمات المفضلة على جهازك فقط ويمكنك العودة إليها من هنا في أي وقت.",
     "guideShare": "ينشئ زر المشاركة رابطًا برمز #id يفتح البطاقة نفسها مباشرة.",
-    "guideShortcuts": "الاختصارات: مسافة / → التالي، B حفظ، S مشاركة، ? مساعدة، Esc إغلاق، Ctrl/⌘+S تنزيل HTML.",
+    "guideShortcuts": "الاختصارات: مسافة / → التالي، ← السابق، B حفظ، S مشاركة، ? مساعدة، Esc إغلاق، Ctrl/⌘+S تنزيل HTML.",
     "guidePrivacy": "بدون حسابات، دون رفع بيانات، ودون شبكات CDN خارجية. يعمل دون اتصال.",
     "otherApps": "استكشف تطبيقات TaiOne الأخرى ↗",
     "otherAppsAria": "استكشف تطبيقات TaiOne الأخرى (تفتح في علامة تبويب جديدة)",
-    "copied": "تم نسخ الرابط.",
+    "copied": "تم نسخ البطاقة والرابط.",
     "shareFailed": "تعذّر النسخ. انسخ الرابط من شريط العنوان.",
     "cycleDone": "انتهت المجموعة — أُعيد خلطها.",
     "errorFallback": "حدث خطأ غير متوقع، لكن كلماتك المحفوظة لا تزال آمنة.",
@@ -961,7 +985,9 @@ const messages = {
     "checking": "جارٍ التحقّق…",
     "latest": "لديك أحدث إصدار.",
     "updated": "سيُطبَّق التحديث عند فتح التطبيق في المرة القادمة.",
-    "updateFailed": "تعذّر التحديث. تحقّق من الاتصال وحاول مجددًا."
+    "updateFailed": "تعذّر التحديث. تحقّق من الاتصال وحاول مجددًا.",
+    "prevCard": "البطاقة السابقة",
+    "glossFallbackHint": "تُعرض معاني الكلمات باللغة الإنجليزية."
   },
   "hi": {
     "name": "हिन्दी",
@@ -990,11 +1016,11 @@ const messages = {
     "guideShuffle": "‘अगला शब्द’ से सभी 1,159 शब्द बिना दोहराए शफ़ल क्रम में पढ़ें।",
     "guideBookmark": "पसंदीदा कार्ड यही डिवाइस पर सुरक्षित रहते हैं।",
     "guideShare": "साझा करें बटन #id लिंक बनाता है जो सीधे यही कार्ड खोलता है।",
-    "guideShortcuts": "कीबोर्ड: Space / → अगला, B बुकमार्क, S साझा, ? मदद, Esc बंद, Ctrl/⌘+S HTML सहेजें।",
+    "guideShortcuts": "कीबोर्ड: Space / → अगला, ← पिछला, B बुकमार्क, S साझा, ? मदद, Esc बंद, Ctrl/⌘+S HTML सहेजें।",
     "guidePrivacy": "कोई खाता नहीं, कोई अपलोड नहीं, कोई बाहरी CDN नहीं। ऑफ़लाइन चलता है।",
     "otherApps": "TaiOne के अन्य ऐप देखें ↗",
     "otherAppsAria": "TaiOne के अन्य ऐप देखें (नए टैब में खुलेगा)",
-    "copied": "लिंक कॉपी हुआ।",
+    "copied": "कार्ड और लिंक कॉपी हुए।",
     "shareFailed": "कॉपी नहीं हो सका। पता बार से लिंक कॉपी करें।",
     "cycleDone": "सभी कार्ड पूरे — फिर से शफ़ल किए गए।",
     "errorFallback": "कोई अनपेक्षित त्रुटि हुई, आपके बुकमार्क सुरक्षित हैं।",
@@ -1035,7 +1061,9 @@ const messages = {
     "checking": "जाँच जारी है…",
     "latest": "आपके पास नवीनतम संस्करण है।",
     "updated": "अगली बार ऐप खोलने पर नया संस्करण लागू होगा।",
-    "updateFailed": "अपडेट नहीं हुआ। कनेक्शन जाँचकर फिर प्रयास करें।"
+    "updateFailed": "अपडेट नहीं हुआ। कनेक्शन जाँचकर फिर प्रयास करें।",
+    "prevCard": "पिछला कार्ड",
+    "glossFallbackHint": "शब्दों के अर्थ अंग्रेज़ी में दिखाए जाते हैं।"
   },
   "bn": {
     "name": "বাংলা",
@@ -1064,11 +1092,11 @@ const messages = {
     "guideShuffle": "‘পরবর্তী শব্দ’ চেপে ১,১৫৯টি শব্দ পুনরাবৃত্তি ছাড়াই শাফেল ক্রমে পড়ুন।",
     "guideBookmark": "পছন্দের শব্দ কেবল এই ডিভাইসেই সংরক্ষিত থাকে।",
     "guideShare": "শেয়ার বাটন #id লিংক তৈরি করে যা সরাসরি একই কার্ড খোলে।",
-    "guideShortcuts": "কীবোর্ড: Space / → পরবর্তী, B বুকমার্ক, S শেয়ার, ? সাহায্য, Esc বন্ধ, Ctrl/⌘+S HTML সেভ।",
+    "guideShortcuts": "কীবোর্ড: Space / → পরবর্তী, ← আগের, B বুকমার্ক, S শেয়ার, ? সাহায্য, Esc বন্ধ, Ctrl/⌘+S HTML সেভ।",
     "guidePrivacy": "কোনো অ্যাকাউন্ট নেই, ডেটা আপলোড নেই, বাহ্যিক CDN নেই। অফলাইনে চলে।",
     "otherApps": "TaiOne-এর অন্যান্য অ্যাপ দেখুন ↗",
     "otherAppsAria": "TaiOne-এর অন্যান্য অ্যাপ দেখুন (নতুন ট্যাবে খুলবে)",
-    "copied": "লিংক কপি হয়েছে।",
+    "copied": "কার্ড ও লিংক কপি হয়েছে।",
     "shareFailed": "কপি করা যায়নি। ঠিকানা বার থেকে কপি করুন।",
     "cycleDone": "সবগুলো দেখা হয়েছে — আবার শাফেল করা হলো।",
     "errorFallback": "অপ্রত্যাশিত ত্রুটি হয়েছে, তবে সংরক্ষিত শব্দগুলো নিরাপদ আছে।",
@@ -1109,7 +1137,9 @@ const messages = {
     "checking": "যাচাই চলছে…",
     "latest": "আপনার কাছে সর্বশেষ সংস্করণ আছে।",
     "updated": "পরের বার অ্যাপ খুললে নতুন সংস্করণ চালু হবে।",
-    "updateFailed": "আপডেট হয়নি। সংযোগ দেখে আবার চেষ্টা করুন।"
+    "updateFailed": "আপডেট হয়নি। সংযোগ দেখে আবার চেষ্টা করুন।",
+    "prevCard": "আগের কার্ড",
+    "glossFallbackHint": "শব্দের অর্থ ইংরেজিতে দেখানো হচ্ছে।"
   },
   "id": {
     "name": "Bahasa Indonesia",
@@ -1138,11 +1168,11 @@ const messages = {
     "guideShuffle": "Ketuk Kartu berikutnya untuk menelusuri 1,159 kata secara acak tanpa pengulangan.",
     "guideBookmark": "Marka tersimpan hanya di perangkat ini dan dapat dibuka kapan saja dari sini.",
     "guideShare": "Bagikan membuat tautan #id yang langsung membuka kartu yang sama.",
-    "guideShortcuts": "Pintasan: Spasi / → lanjut, B marka, S bagikan, ? bantuan, Esc tutup, Ctrl/⌘+S simpan HTML.",
+    "guideShortcuts": "Pintasan: Spasi / → lanjut, ← kembali, B marka, S bagikan, ? bantuan, Esc tutup, Ctrl/⌘+S simpan HTML.",
     "guidePrivacy": "Tanpa akun, tanpa unggah data, tanpa CDN eksternal. Bisa offline.",
     "otherApps": "Lihat aplikasi lain TaiOne ↗",
     "otherAppsAria": "Lihat aplikasi lain TaiOne (tab baru)",
-    "copied": "Tautan disalin.",
+    "copied": "Kartu & tautan disalin.",
     "shareFailed": "Gagal menyalin. Salin alamat dari bilah browser.",
     "cycleDone": "Semua kartu selesai — diacak ulang.",
     "errorFallback": "Terjadi kesalahan tak terduga, tetapi marka Anda tetap aman.",
@@ -1183,7 +1213,9 @@ const messages = {
     "checking": "Memeriksa…",
     "latest": "Versi sudah terbaru.",
     "updated": "Pembaruan akan diterapkan saat aplikasi dibuka kembali.",
-    "updateFailed": "Pembaruan gagal. Periksa koneksi dan coba lagi."
+    "updateFailed": "Pembaruan gagal. Periksa koneksi dan coba lagi.",
+    "prevCard": "Kartu sebelumnya",
+    "glossFallbackHint": "Arti kata ditampilkan dalam bahasa Inggris."
   },
   "vi": {
     "name": "Tiếng Việt",
@@ -1212,11 +1244,11 @@ const messages = {
     "guideShuffle": "Chạm Thẻ tiếp theo để duyệt hết 1,159 từ theo thứ tự xáo trộn không lặp.",
     "guideBookmark": "Từ yêu thích chỉ lưu cục bộ trên thiết bị này.",
     "guideShare": "Nút chia sẻ tạo liên kết #id mở thẳng đúng thẻ đó.",
-    "guideShortcuts": "Phím tắt: Space / → tiếp, B lưu, S chia sẻ, ? trợ giúp, Esc đóng, Ctrl/⌘+S lưu HTML.",
+    "guideShortcuts": "Phím tắt: Space / → tiếp, ← trước, B lưu, S chia sẻ, ? trợ giúp, Esc đóng, Ctrl/⌘+S lưu HTML.",
     "guidePrivacy": "Không tài khoản, không tải dữ liệu lên, không CDN ngoài. Dùng ngoại tuyến.",
     "otherApps": "Xem ứng dụng khác của TaiOne ↗",
     "otherAppsAria": "Xem ứng dụng khác của TaiOne (mở thẻ mới)",
-    "copied": "Đã sao chép liên kết.",
+    "copied": "Đã sao chép thẻ & liên kết.",
     "shareFailed": "Không thể sao chép. Hãy chép URL trên thanh địa chỉ.",
     "cycleDone": "Đã hết bộ thẻ — đã xáo trộn lại.",
     "errorFallback": "Đã xảy ra lỗi ngoài ý muốn nhưng dấu trang của bạn vẫn an toàn.",
@@ -1257,7 +1289,9 @@ const messages = {
     "checking": "Đang kiểm tra…",
     "latest": "Bạn đang dùng phiên bản mới nhất.",
     "updated": "Bản cập nhật sẽ có hiệu lực khi mở ứng dụng lần tới.",
-    "updateFailed": "Không thể cập nhật. Hãy kiểm tra kết nối và thử lại."
+    "updateFailed": "Không thể cập nhật. Hãy kiểm tra kết nối và thử lại.",
+    "prevCard": "Thẻ trước",
+    "glossFallbackHint": "Nghĩa của từ được hiển thị bằng tiếng Anh."
   },
   "th": {
     "name": "ไทย",
@@ -1286,11 +1320,11 @@ const messages = {
     "guideShuffle": "แตะการ์ดถัดไปเพื่ออ่านครบทั้ง 1,159 คำแบบสุ่มโดยไม่ซ้ำจนครบรอบ",
     "guideBookmark": "คำที่บันทึกจะเก็บไว้เฉพาะในอุปกรณ์นี้เท่านั้น",
     "guideShare": "ปุ่มแชร์จะสร้างลิงก์ #id ที่เปิดการ์ดใบเดียวกันได้ทันที",
-    "guideShortcuts": "คีย์ลัด: Space / → ถัดไป, B บันทึก, S แชร์, ? วิธีใช้, Esc ปิด, Ctrl/⌘+S บันทึก HTML",
+    "guideShortcuts": "คีย์ลัด: Space / → ถัดไป, ← ก่อนหน้า, B บันทึก, S แชร์, ? วิธีใช้, Esc ปิด, Ctrl/⌘+S บันทึก HTML",
     "guidePrivacy": "ไม่ต้องมีบัญชี ไม่อัปโหลดข้อมูล ไม่มี CDN ภายนอก ใช้งานออฟไลน์ได้",
     "otherApps": "ดูแอปอื่นของ TaiOne ↗",
     "otherAppsAria": "ดูแอปอื่นของ TaiOne (เปิดแท็บใหม่)",
-    "copied": "คัดลอกลิงก์แล้ว",
+    "copied": "คัดลอกการ์ดและลิงก์แล้ว",
     "shareFailed": "คัดลอกไม่สำเร็จ โปรดคัดลอกจากแถบที่อยู่",
     "cycleDone": "ครบทั้งสำรับแล้ว — สับไพ่ใหม่เรียบร้อย",
     "errorFallback": "เกิดข้อผิดพลาดที่ไม่คาดคิด แต่ข้อมูลที่บันทึกไว้ยังปลอดภัย",
@@ -1331,7 +1365,9 @@ const messages = {
     "checking": "กำลังตรวจสอบ…",
     "latest": "คุณใช้เวอร์ชันล่าสุดแล้ว",
     "updated": "เวอร์ชันใหม่จะมีผลเมื่อเปิดแอปครั้งถัดไป",
-    "updateFailed": "อัปเดตไม่สำเร็จ โปรดตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง"
+    "updateFailed": "อัปเดตไม่สำเร็จ โปรดตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง",
+    "prevCard": "การ์ดก่อนหน้า",
+    "glossFallbackHint": "คำอธิบายคำศัพท์แสดงเป็นภาษาอังกฤษ"
   }
 };
 

@@ -2,7 +2,7 @@
 
 **Live site:** https://peterkuo.github.io/world-words/  
 **Public directory:** https://peterkuo.github.io/webApps/  
-**Status:** `v002 · Beta`
+**Status:** `v003 · Beta`
 
 A quiet, minimal paper-card web app featuring **1,159 attested words** from languages around the world — untranslatable moods and everyday philosophy, East Asian 24 solar terms & 72 micro-seasons, rain/snow/wind lore, architectural & craft vocabulary, colors, time, and quiet hospitality.
 
@@ -23,6 +23,7 @@ One card at a time. Generous whitespace. Zero accounts, zero uploads, zero exter
 ## Keyboard Shortcuts
 
 - `Space` / `→` / `N` — Draw next card
+- `←` — Previous card
 - `B` — Toggle bookmark
 - `S` — Share current card
 - `?` — Open / close Help & Bookmarks

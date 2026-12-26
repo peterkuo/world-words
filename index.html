@@ -29,7 +29,7 @@
     <header class="topbar">
       <div class="brand-group">
         <strong id="appTitle" class="app-title">World Words</strong>
-        <span class="version-line" dir="ltr"><small id="version">v002 · Beta</small> <span class="byline">by TaiOne</span></span>
+        <span class="version-line" dir="ltr"><small id="version">v003 · Beta</small> <span class="byline">by TaiOne</span></span>
       </div>
       <div class="top-controls">
         <select id="language" aria-label="Language"></select>
@@ -40,7 +40,14 @@
     <main class="stage">
       <article id="card" class="paper-card" aria-live="polite" aria-atomic="true">
         <div class="card-head">
-          <span id="cardIndex" class="card-index" dir="ltr">0001 / 1159</span>
+          <div class="card-nav">
+            <button id="prevBtn" type="button" class="prev-btn" aria-label="Previous card" disabled>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M15 6l-6 6 6 6"></path>
+              </svg>
+            </button>
+            <span id="cardIndex" class="card-index" dir="ltr">0001 / 1159</span>
+          </div>
           <div class="card-meta">
             <span id="cardOrigin" class="card-origin"></span>
             <span id="cardTag" class="card-tag"></span>
@@ -60,6 +67,7 @@
           <p id="wordMeaning" class="word-meaning" dir="auto"></p>
           <p id="wordMeaningAlt" class="word-meaning-alt" dir="auto" hidden></p>
           <p id="wordNote" class="word-note" dir="auto"></p>
+          <p id="glossLangHint" class="gloss-lang-hint" data-text="glossFallbackHint" hidden></p>
         </div>
       </article>
     </main>
@@ -90,7 +98,7 @@
     </nav>
   </div>
 
-  <div id="toast" class="toast" role="status" aria-live="polite" hidden>
+  <div id="toast" class="toast" role="status" aria-live="polite" popover="manual" hidden>
     <span id="toastText"></span>
     <button id="toastUndo" type="button" class="toast-undo" hidden data-text="bookmarkUndo">Undo</button>
   </div>
@@ -134,8 +142,6 @@
     <section class="dialog-section">
       <h3 data-text="guideTitle">How to use</h3>
       <p class="guide-p" data-text="guideShuffle"></p>
-      <p class="guide-p" data-text="guideBookmark"></p>
-      <p class="guide-p" data-text="guideShare"></p>
       <p class="guide-p" data-text="guideShortcuts"></p>
       <p class="guide-p" data-text="guidePrivacy"></p>
     </section>
@@ -167,7 +173,7 @@
     <footer class="dialog-footer">
       <p class="muted-small" data-text="author"></p>
       <div class="footer-links">
-        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=world-words&amp;v=v002&amp;lang=en" target="_blank" rel="noopener noreferrer" data-text="feedback">Report issue / suggestion / wish</a>
+        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=world-words&amp;v=v003&amp;lang=en" target="_blank" rel="noopener noreferrer" data-text="feedback">Report issue / suggestion / wish</a>
         <a id="otherApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="otherApps">Explore other apps by TaiOne ↗</a>
         <a href="./LICENSE" dir="ltr">© 2026 TaiOne · MIT License</a>
       </div>

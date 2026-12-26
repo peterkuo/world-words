@@ -7,7 +7,7 @@
 
 ## 使用者已確認的偏好、專案例外及原因
 - 首版由總控全權授權直接開工、驗收、發布與收尾；`v002 · Beta` 由使用者明確授權擴充至至少 1,000 則語料並直接完成驗收、提交、推送與收尾。
-- 標記為 `v002 · Beta`（`version.js` 保持標準格式 `const RELEASE = 'v002';`，頁首與版本區視覺呈現 `v002 · Beta`；`sw.js` 與 `versions.js` 均動態讀取 `version.js` 的 `RELEASE`）。
+- 標記為 `v003 · Beta`（`version.js` 保持標準格式 `const RELEASE = 'v003';`，頁首與版本區視覺呈現 `v003 · Beta`；`sw.js` 與 `versions.js` 均動態讀取 `version.js` 的 `RELEASE`）。
 - 釋義專案例外：1,159 則詞條意境與考據以 `zh-TW` 與 `en` 精雕撰寫，其餘 16 語系完整翻譯操作按鈕、書籤管理、偏好設定、使用說明、分享／安裝與意見箱外殼（含 18 語系 `guideShuffle` 數量同步更新，俄文 `1 159 слов`、孟加拉文 `১,১৫৯`），釋義區優雅回退英文（已在 `？` 內誠實標註）。
 - 分享按鈕歸類（R053）：屬於「帶 `#id` 參數內容卡／互動分享型」，因此將「分享這一句」置於主頁底部拇指區。
 
@@ -50,6 +50,18 @@ node ../webapp-kit/tools/stability-smoke.mjs world-words
 - GitHub Actions 驗證：`Verify Web App`（`51768099402`）全綠通過（含靜態離線驗證、Playwright 桌機＋手機煙霧測試、以及雲端 `Post-deploy Pages smoke check`）；`pages-build-deployment`（`51768097999`）成功。
 
 ## 已測項目與結果、實機待測項目
+- 自動化測試（2026-12-26，`v003 · Beta` — 依 `docs/REVIEW.md` 完成 Top 3 與關鍵 Bug 修繕）：
+  - **修繕項目**：
+    1. 新增記憶體層級 `historyStack`（上限 200 筆）、紙卡左上低調「上一張（`#prevBtn`）」按鈕與 `←`（`ArrowLeft`）快捷鍵；從書籤或 `#id` 連結開啟改為「插播檢視」而不覆蓋 `state.cursor`，確保洗牌進度不跳號。
+    2. 修正鍵盤監聽：`ArrowRight`／`ArrowLeft` 不再因按鈕取得焦點而失效（僅 `Space` 避開按鈕／連結）。
+    3. 修復書籤刪除 Toast Undo 被 `<dialog id="helpDialog">` Top Layer 遮罩吃掉問題：`#toast` 升級為 `popover="manual"`（R098）搭配 `showPopover()`／`hidePopover()`（並保留舊瀏覽器 fallback）。
+    4. 升級桌機剪貼簿分享（`shareCurrentCard()`）：改複製「詞彙（原字）— 意境釋義＋換行＋專屬 `#id` 網址」，同步更新 18 語系 `copied`、`prevCard`、`glossFallbackHint` 與 `guideShortcuts`。
+    5. 版面與細節打磨：補上 `.word-pron:empty { display: none; }`、手機版保留精簡 `.card-tag` 意境標籤、換卡淡出時序對齊 `180ms`、非 `zh-TW`/`en` 介面於紙卡底加極淡英文釋義提示、精簡 `?` 內說明段落，並將 `manifest.webmanifest` 色碼對齊 `#f5f1e8`。
+  - **測試結果**：
+    - `node tools/offline.mjs`：重建離線單檔通過。
+    - `node --test tools/verify.mjs`：**15/15 PASS**。
+    - `node ../webapp-kit/tools/stability-lint.mjs world-words --strict`：**PASS（0 error, 0 warn）**。
+    - `node ../webapp-kit/tools/stability-smoke.mjs world-words`：**PASS（5/5 gates）**。
 - 自動化測試（2026-12-25，`v002 · Beta`）：
   - 語料程式嚴格稽核：**1,159 則**（原 163 則原序原 ID 完整保留＋新增 996 則）、**0 重複 ID**、**0 重複主詞**、**0 重複中英釋義**、**0 缺欄**、**0 簡體字滲漏**，橫跨 157 種語系／子傳統標籤；8 大標籤分布：`light 212 / warmth 177 / nature 155 / gathering 149 / craft 143 / solitude 138 / memory 115 / wander 70`。
   - `node --test tools/verify.mjs`：**15/15 PASS**（門檻升級至 `>= 1000`，新增重複中英釋義與新詞抽查、18 語系完整度、離線單檔一致性、SW 預快取、`preview.mjs` 放行清單、GoatCounter 隱私隔離、歷史封存拒絕連網／未授權檔、無孤兒互動控件）。

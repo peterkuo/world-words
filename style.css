@@ -173,7 +173,7 @@ body {
   display: flex;
   flex-direction: column;
   position: relative;
-  transition: opacity 220ms ease, transform 220ms ease;
+  transition: opacity 180ms ease, transform 180ms ease;
 }
 
 .paper-card.is-turning {
@@ -187,6 +187,43 @@ body {
   justify-content: space-between;
   gap: 10px;
   min-height: var(--tap-min);
+}
+
+.card-nav {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.prev-btn {
+  min-width: var(--tap-min);
+  min-height: var(--tap-min);
+  margin-inline-start: -12px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--ink-soft);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: color 140ms ease, background-color 140ms ease, opacity 140ms ease;
+}
+
+.prev-btn:hover:not(:disabled) {
+  color: var(--ink);
+  background-color: rgba(37, 32, 27, 0.04);
+}
+
+.prev-btn:disabled {
+  opacity: 0.25;
+  cursor: default;
+}
+
+[dir="rtl"] .prev-btn svg {
+  transform: scaleX(-1);
 }
 
 .card-index {
@@ -295,6 +332,10 @@ body {
   letter-spacing: 0.04em;
 }
 
+.word-pron:empty {
+  display: none;
+}
+
 .hairline {
   width: 34px;
   height: 1px;
@@ -327,6 +368,17 @@ body {
 }
 
 .word-note:empty {
+  display: none;
+}
+
+.gloss-lang-hint {
+  margin: 14px 0 0;
+  font-size: 0.75rem;
+  color: var(--ink-soft);
+  opacity: 0.78;
+}
+
+.gloss-lang-hint[hidden] {
   display: none;
 }
 
@@ -396,8 +448,9 @@ body {
 /* --- Non-shifting Toast --- */
 .toast {
   position: fixed;
-  left: 50%;
-  bottom: calc(env(safe-area-inset-bottom, 0px) + 82px);
+  inset: auto auto calc(env(safe-area-inset-bottom, 0px) + 82px) 50%;
+  margin: 0;
+  border: 0;
   transform: translateX(-50%);
   background-color: var(--ink);
   color: var(--surface);
@@ -809,8 +862,18 @@ dialog details pre {
     padding: 14px 20px 26px;
   }
 
+  .card-meta {
+    gap: 6px;
+  }
+
+  .card-origin {
+    font-size: 0.76rem;
+  }
+
   .card-tag {
-    display: none;
+    font-size: 0.68rem;
+    padding: 1px 7px;
+    flex-shrink: 0;
   }
 }
 
@@ -855,7 +918,7 @@ dialog details pre {
 
 /* --- Respect Reduced Motion --- */
 @media (prefers-reduced-motion: reduce) {
-  .paper-card, .btn, .icon-btn, .bookmark-btn {
+  .paper-card, .btn, .icon-btn, .bookmark-btn, .prev-btn {
     transition: none;
   }
   .paper-card.is-turning {

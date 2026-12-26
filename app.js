@@ -4,6 +4,7 @@
 // local bookmarks, #id deep linking, optional paper-rustle sound, and 18-language shell.
 const STORAGE_KEY = 'world-words:state:v1';
 const SCHEMA_VERSION = 1;
+const HISTORY_LIMIT = 200;
 const WORDS = typeof WORLD_WORDS !== 'undefined' ? WORLD_WORDS : [];
 const WORD_BY_ID = new Map(WORDS.map(w => [w.id, w]));
 
@@ -19,6 +20,8 @@ let state = {
 
 let currentLang = 'en';
 let activeWordId = '';
+let historyStack = [];
+let historyIndex = -1;
 let audioCtx = null;
 let toastTimer = null;
 let turnTimer = null;
@@ -124,6 +127,24 @@ function pad4(n) {
   return String(n).padStart(Math.max(4, String(WORDS.length).length), '0');
 }
 
+function hideToast() {
+  const toast = document.getElementById('toast');
+  if (!toast) return;
+  if (toastTimer) {
+    clearTimeout(toastTimer);
+    toastTimer = null;
+  }
+  undoAction = null;
+  try {
+    if (typeof toast.hidePopover === 'function' && toast.matches(':popover-open')) {
+      toast.hidePopover();
+    }
+  } catch {
+    // Ignore popover API errors.
+  }
+  toast.hidden = true;
+}
+
 function showToast(text, onUndo) {
   const toast = document.getElementById('toast');
   const toastText = document.getElementById('toastText');
@@ -136,11 +157,22 @@ function showToast(text, onUndo) {
     undoBtn.hidden = !undoAction;
     undoBtn.textContent = messages[currentLang].bookmarkUndo;
   }
+  const hasPopover = typeof toast.showPopover === 'function';
+  if (!hasPopover) {
+    const dlg = document.getElementById('helpDialog');
+    const host = dlg?.open ? dlg : document.body;
+    if (toast.parentElement !== host) host.appendChild(toast);
+  }
   toast.hidden = false;
-  toastTimer = setTimeout(() => {
-    toast.hidden = true;
-    undoAction = null;
-  }, undoAction ? 3600 : 1900);
+  if (hasPopover) {
+    try {
+      if (toast.matches(':popover-open')) toast.hidePopover();
+      toast.showPopover();
+    } catch {
+      // Fall back to regular visible element if popover fails.
+    }
+  }
+  toastTimer = setTimeout(hideToast, undoAction ? 3600 : 1900);
 }
 
 function playPaperSound() {
@@ -195,9 +227,35 @@ function closeAudioQuietly() {
 function updateFeedbackLink() {
   const feedback = document.getElementById('feedback');
   if (!feedback) return;
-  const rel = typeof RELEASE === 'string' ? RELEASE : 'v002';
+  const rel = typeof RELEASE === 'string' ? RELEASE : 'v003';
   feedback.setAttribute('href', 'https://peterkuo.github.io/webApps/feedback/?app=world-words&v=' +
     encodeURIComponent(rel) + '&lang=' + encodeURIComponent(currentLang));
+}
+
+function updatePrevButton() {
+  const prevBtn = document.getElementById('prevBtn');
+  if (!prevBtn) return;
+  prevBtn.disabled = historyIndex <= 0;
+  const label = messages[currentLang].prevCard;
+  prevBtn.setAttribute('aria-label', label);
+  prevBtn.title = label;
+}
+
+function pushHistory(id) {
+  if (!id || !WORD_BY_ID.has(id)) return;
+  if (historyIndex >= 0 && historyStack[historyIndex] === id) {
+    updatePrevButton();
+    return;
+  }
+  if (historyIndex < historyStack.length - 1) {
+    historyStack = historyStack.slice(0, historyIndex + 1);
+  }
+  historyStack.push(id);
+  if (historyStack.length > HISTORY_LIMIT) {
+    historyStack.shift();
+  }
+  historyIndex = historyStack.length - 1;
+  updatePrevButton();
 }
 
 function renderCard(word, animate) {
@@ -229,6 +287,10 @@ function renderCard(word, animate) {
     }
 
     document.getElementById('wordNote').textContent = word.note[gk] || '';
+    const hintEl = document.getElementById('glossLangHint');
+    if (hintEl) {
+      hintEl.hidden = currentLang === 'zh-TW' || currentLang === 'en';
+    }
     const searchBtn = document.getElementById('searchBtn');
     if (searchBtn) {
       searchBtn.setAttribute('href', 'https://www.google.com/search?q=' + encodeURIComponent(word.query));
@@ -253,7 +315,7 @@ function renderCard(word, animate) {
   turnTimer = setTimeout(() => {
     apply();
     card.classList.remove('is-turning');
-  }, 115);
+  }, 180);
 }
 
 function renderBookmarks() {
@@ -283,13 +345,7 @@ function renderBookmarks() {
     sub.textContent = word.origin[gk] + ' — ' + word.meaning[gk];
     jump.append(title, sub);
     jump.addEventListener('click', () => {
-      const idx = state.deck.indexOf(id);
-      if (idx >= 0) {
-        state.cursor = idx;
-        writeStorage();
-      }
-      renderCard(word, true);
-      updateHash(id);
+      visitWord(word, true);
       const dlg = document.getElementById('helpDialog');
       if (dlg?.open) dlg.close();
     });
@@ -356,6 +412,7 @@ function applyLanguage(lang) {
 
   updateFeedbackLink();
   updatePrefsUI();
+  updatePrevButton();
   renderBookmarks();
 
   const currentWord = WORD_BY_ID.get(activeWordId) || WORD_BY_ID.get(state.deck[state.cursor]) || WORDS[0];
@@ -392,8 +449,38 @@ function updateHash(id) {
   }
 }
 
+function visitWord(word, animate = true) {
+  if (!word) return;
+  pushHistory(word.id);
+  playPaperSound();
+  renderCard(word, animate);
+  updateHash(word.id);
+}
+
+function goPrev() {
+  if (historyIndex <= 0) return;
+  historyIndex--;
+  const prevWord = WORD_BY_ID.get(historyStack[historyIndex]);
+  updatePrevButton();
+  if (!prevWord) return;
+  playPaperSound();
+  renderCard(prevWord, true);
+  updateHash(prevWord.id);
+}
+
 function drawNext() {
   if (!WORDS.length) return;
+  if (historyIndex < historyStack.length - 1) {
+    historyIndex++;
+    const nextVisited = WORD_BY_ID.get(historyStack[historyIndex]);
+    updatePrevButton();
+    if (nextVisited) {
+      playPaperSound();
+      renderCard(nextVisited, true);
+      updateHash(nextVisited.id);
+      return;
+    }
+  }
   const lastId = activeWordId || state.deck[state.cursor];
   let nextCursor = state.cursor + 1;
   if (nextCursor >= state.deck.length) {
@@ -404,6 +491,7 @@ function drawNext() {
   state.cursor = nextCursor;
   const nextWord = WORD_BY_ID.get(state.deck[state.cursor]) || WORDS[0];
   writeStorage();
+  pushHistory(nextWord.id);
   playPaperSound();
   renderCard(nextWord, true);
   updateHash(nextWord.id);
@@ -477,6 +565,7 @@ async function shareCurrentCard() {
   const url = buildShareURL(word);
   const gk = glossKey(currentLang);
   const text = word.term + (word.script ? ' (' + word.script + ')' : '') + ' — ' + word.meaning[gk];
+  const shareText = text + '\n' + url;
 
   if (navigator.share) {
     try {
@@ -488,14 +577,14 @@ async function shareCurrentCard() {
   }
   if (navigator.clipboard?.writeText) {
     try {
-      await navigator.clipboard.writeText(url);
+      await navigator.clipboard.writeText(shareText);
       showToast(messages[currentLang].copied);
       return;
     } catch {
       // Fall through to execCommand fallback.
     }
   }
-  if (copyFallback(url)) {
+  if (copyFallback(shareText)) {
     showToast(messages[currentLang].copied);
   } else {
     showToast(messages[currentLang].shareFailed);
@@ -518,6 +607,7 @@ function showErrorEscape() {
 }
 
 function bindEvents() {
+  document.getElementById('prevBtn')?.addEventListener('click', goPrev);
   document.getElementById('nextBtn')?.addEventListener('click', drawNext);
   document.getElementById('shareBtn')?.addEventListener('click', shareCurrentCard);
   document.getElementById('bookmarkBtn')?.addEventListener('click', toggleBookmark);
@@ -531,6 +621,13 @@ function bindEvents() {
   document.getElementById('helpDialog')?.addEventListener('click', event => {
     const dlg = event.currentTarget;
     if (event.target === dlg) dlg.close();
+  });
+
+  document.getElementById('helpDialog')?.addEventListener('close', () => {
+    const toast = document.getElementById('toast');
+    if (toast && toast.parentElement !== document.body) {
+      document.body.appendChild(toast);
+    }
   });
 
   document.getElementById('language')?.addEventListener('change', event => {
@@ -558,9 +655,7 @@ function bindEvents() {
   document.getElementById('toastUndo')?.addEventListener('click', () => {
     if (typeof undoAction === 'function') {
       const fn = undoAction;
-      undoAction = null;
-      if (toastTimer) clearTimeout(toastTimer);
-      document.getElementById('toast').hidden = true;
+      hideToast();
       fn();
     }
   });
@@ -574,12 +669,7 @@ function bindEvents() {
   window.addEventListener('hashchange', () => {
     const target = readHashWord();
     if (target && target.id !== activeWordId) {
-      const idx = state.deck.indexOf(target.id);
-      if (idx >= 0) {
-        state.cursor = idx;
-        writeStorage();
-      }
-      renderCard(target, true);
+      visitWord(target, true);
     }
   });
 
@@ -605,7 +695,13 @@ function bindEvents() {
     }
     if (dlg?.open) return;
 
-    if (event.key === 'ArrowRight' || event.key === ' ') {
+    if (event.key === 'ArrowRight') {
+      event.preventDefault();
+      drawNext();
+    } else if (event.key === 'ArrowLeft') {
+      event.preventDefault();
+      goPrev();
+    } else if (event.key === ' ') {
       if (tag === 'BUTTON' || tag === 'A') return;
       event.preventDefault();
       drawNext();
@@ -633,11 +729,11 @@ function init() {
   const hashed = readHashWord();
   if (hashed) {
     activeWordId = hashed.id;
-    const idx = state.deck.indexOf(hashed.id);
-    if (idx >= 0) state.cursor = idx;
   } else {
     activeWordId = state.deck[state.cursor] || WORDS[0]?.id || '';
   }
+  historyStack = activeWordId ? [activeWordId] : [];
+  historyIndex = historyStack.length - 1;
 
   applyLanguage(currentLang);
   bindEvents();
